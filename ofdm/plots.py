@@ -82,15 +82,15 @@ def channel():
         ax.set_title(TITLE[n], fontsize=11, loc="left"); ax.set_xlabel("Subcarrier"); ax.set_ylim(-25, 10)
     axs[0].set_ylabel("Channel gain (dB)")
     fig.legend(*axs[0].get_legend_handles_labels(), loc="outside lower center", ncols=4)
-    fig.suptitle("One channel estimated at 20 dB SNR (report Figs. 4.4 and 4.6)", x=0.01, ha="left", fontsize=13, fontweight="semibold")
+    fig.suptitle("One channel estimated at 20 dB SNR", x=0.01, ha="left", fontsize=13, fontweight="semibold")
     fig.savefig(FIG / "2_channel_estimates.png"); plt.close(fig)
 
 
 def diversity():
-    """The report's vote on one signal against real diversity from several receive antennas."""
+    """Voting on one signal against real diversity from several receive antennas."""
     d = data("diversity")
     fig, axs = plt.subplots(1, 2, figsize=(11, 5.2), sharey=True, layout="constrained")
-    left = [("dnn/1", "1 antenna, 1 DNN", "#f2a600", "D", "-"), ("dnn-same-signal/1", "1 antenna, 3 DNNs vote (report)", "#6a4ce2", "*", "-"),
+    left = [("dnn/1", "1 antenna, 1 DNN", "#f2a600", "D", "-"), ("dnn-same-signal/1", "1 antenna, 3 DNNs vote", "#6a4ce2", "*", "-"),
             ("dnn-vote/3", "3 antennas, 3 DNNs vote", "#257de0", "o", "-"), ("dnn/3", "3 antennas, DNN outputs added", "#008a17", "v", "-"),
             ("lmmse/3", "3 antennas, MMSE + MRC", MUTED, None, "--")]
     blues = ["#9cc5f3", "#5c9fe8", "#257de0", "#124a8c"]           # one hue, light to dark: antenna count
@@ -102,13 +102,13 @@ def diversity():
         ax.set_yscale("log"); ax.set_ylim(1e-5, 1); ax.set_xlabel("SNR per antenna (dB)")
         ax.set_title(title, fontsize=11, loc="left"); ax.legend(loc="upper right", fontsize=9)
     axs[0].set_ylabel("Bit error rate")
-    fig.suptitle("Receive diversity, 64 pilots (extends report Fig. 4.15)", x=0.01, ha="left", fontsize=13, fontweight="semibold")
+    fig.suptitle("Receive diversity, 64 pilots", x=0.01, ha="left", fontsize=13, fontweight="semibold")
     fig.savefig(FIG / "5_diversity.png"); plt.close(fig)
 
 
 def se_ladder():
     """CNN receiver on every link: which transmission setup carries most at each SNR."""
-    links = [("p64", "1x1 QPSK, 64 pilots (report)"), ("p16", "1x1 QPSK, 16 pilots"), ("mimo2_qpsk", "2x2 QPSK"),
+    links = [("p64", "1x1 QPSK, 64 pilots (Ye et al. setup)"), ("p16", "1x1 QPSK, 16 pilots"), ("mimo2_qpsk", "2x2 QPSK"),
              ("mimo2_16qam", "2x2 16QAM"), ("mimo2_16qam_nocp", "2x2 16QAM, no CP"), ("mimo4_16qam", "4x4 16QAM")]
     cols = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
     fig, ax = plt.subplots(figsize=(8.6, 5), layout="constrained")
@@ -126,12 +126,12 @@ def se_ladder():
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     panels(["p64"], ["none", "ls-linear", "ls-spline", "lmmse"], "1_estimators.png",
-           "Classical estimators (Fig. 4.3); both LS curves coincide", "ber_full", cols=1)
+           "Classical estimators; both LS curves coincide", "ber_full", cols=1)
     channel()
     siso = ["ls-spline", "lmmse", "dnn", "cnn", "perfect"]
-    panels(["p64", "p16", "p8"], siso, "3_pilots.png", "Fewer pilots (report Figs. 4.5, 4.9 and 4.12)")
+    panels(["p64", "p16", "p8"], siso, "3_pilots.png", "Fewer pilots (compare Ye et al., Fig. 3)")
     panels(["p64", "nocp", "clip"], siso, "4_cp_and_clipping.png",
-           "CP removal and clipping, 64 pilots (report Figs. 4.7, 4.8, 4.10, 4.11, 4.13 and 4.14)")
+           "CP removal and clipping, 64 pilots (compare Ye et al., Figs. 4 and 5)")
     diversity()
     mimo = ["mimo2_qpsk", "mimo2_16qam", "mimo2_16qam_nocp", "mimo4_16qam"]
     lab = {"lmmse": "MMSE est. + linear detector", "perfect": "Perfect channel + linear detector"}

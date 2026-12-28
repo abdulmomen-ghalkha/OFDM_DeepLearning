@@ -1,8 +1,24 @@
 # Deep learning receivers for OFDM and MIMO-OFDM
 
-A PyTorch rebuild of the 2018 bachelor project "Channel Estimation for OFDM Systems Using Deep
-Learning", itself based on "Power of Deep Learning for Channel Estimation and Signal Detection in
-OFDM Systems" (Ye, Li, Juang). It adds a CNN receiver, 2x2 and 4x4 MIMO, and receive diversity.
+This repository builds on top of the paper
+
+> H. Ye, G. Y. Li and B.-H. F. Juang, "Power of Deep Learning for Channel Estimation and Signal
+> Detection in OFDM Systems," *IEEE Wireless Communications Letters*, 2018.
+> [doi:10.1109/LWC.2017.2757490](https://doi.org/10.1109/LWC.2017.2757490),
+> [arXiv:1708.08514](https://arxiv.org/abs/1708.08514)
+
+The paper replaces channel estimation and detection in an OFDM receiver with one fully connected
+network (DNN), and shows that it holds up better than LS and MMSE with few pilots, without a cyclic
+prefix (CP) and under clipping. This repository implements that receiver and those experiments in
+PyTorch.
+
+**Added here**
+
+- **CNN receiver** for the whole band and any antenna count, combining classical detection with a learned correction
+- **MIMO**: 2x2 and 4x4 spatial multiplexing with QPSK and 16QAM, with linear and maximum-likelihood baselines
+- **Receive diversity**: one network per receive antenna, with their outputs combined
+- **Spectral efficiency** of every setup after pilot and CP overhead
+- **A 16-pilot case and stronger baselines**: MMSE with the true channel statistics, and LS limited to the channel length
 
 ## Use
 
@@ -30,18 +46,19 @@ Every plotted number is in `results/summary.csv`.
 
 ## Setup
 
-64 subcarriers; frames of one pilot symbol and one data symbol; the ETU channel of the report's
-Appendix A (delays up to 15 samples), normalised to unit power and redrawn for every frame; cyclic
-prefix (CP) of 16 samples. SNR is per receive antenna. MIMO antennas share the pilot comb.
+64 subcarriers; frames of one pilot symbol and one data symbol; an ETU-type
+channel with nine paths and delays up to 15 samples, normalised to unit power and redrawn for every
+frame (the paper uses WINNER II channels); CP of 16 samples. SNR is per receive antenna. MIMO antennas share the pilot comb.
 
-- **DNN**: the report's network (256-500-250-120-16, sigmoid + MSE, RMSProp). Input is the raw time
-  signal, output is the 16 bits of subcarriers 8-15. Trained at 25 dB.
+- **DNN**: the paper's network (256-500-250-120-16, sigmoid + MSE). Input is the raw time
+  signal, output is the 16 bits of subcarriers 8-15; a full receiver needs eight such networks. Trained at 25 dB with RMSProp for
+  about 18,000 steps (94,000 for MIMO).
 - **CNN**: a residual 1-D CNN over the subcarriers for the whole band. It starts from an LS estimate
   and linear detection and learns a correction, so it is a hybrid, not a purely learned receiver.
 - **MMSE**: is given the exact average delay profile and noise level. The networks are not given the
   profile, but they are trained on channels that follow it.
 - **LS** in the tables and MIMO figures fits a channel of at most 16 samples, which is stronger than
-  the interpolated LS of the report. The other figures show the interpolated version.
+  plain interpolation. The other figures show the interpolated version.
 
 ## Results
 
@@ -65,14 +82,14 @@ They win when the classical model breaks down: too few pilots, no CP, or clippin
 
 ### Receive diversity
 
-Section 4.5 of the report let three DNNs vote on the same received signal. They share one fade and
-one noise sample, so this is model averaging, not diversity. Diversity needs independently faded
+Three DNNs that vote on the same received signal share one fade and one noise sample, so this is
+model averaging, not diversity. Diversity needs independently faded
 copies. N receive antennas provide them from a single transmission, at no cost in spectrum.
 
 | 64 pilots | 10 dB | 15 dB | 20 dB |
 |---|---|---|---|
 | 1 antenna, 1 DNN | 0.053 | 0.018 | 0.0062 |
-| 1 antenna, 3 DNNs vote (report) | 0.051 | 0.018 | 0.0060 |
+| 1 antenna, 3 DNNs vote | 0.051 | 0.018 | 0.0060 |
 | 3 antennas, 3 DNNs vote | 0.0083 | 0.0010 | 0.00012 |
 | 3 antennas, DNN outputs added | 0.0032 | 0.00016 | < 0.00001 |
 | 3 antennas, CNN outputs added | 0.0014 | 0.00005 | < 0.00001 |
@@ -102,7 +119,7 @@ This is an achievable rate with ideal coding, after subtracting pilot and CP ove
 
 | | 10 dB | 20 dB | 30 dB |
 |---|---|---|---|
-| 1x1 QPSK, 64 pilots (report) | 0.67 | 0.78 | 0.80 |
+| 1x1 QPSK, 64 pilots (paper's setup) | 0.67 | 0.78 | 0.80 |
 | 1x1 QPSK, 64 pilots, no CP | 0.77 | 0.94 | 0.95 |
 | 1x1 QPSK, 16 pilots | 1.11 | 1.36 | 1.40 |
 | 2x2 QPSK | 1.76 | 2.34 | 2.39 |
@@ -115,15 +132,3 @@ MMSE receivers reach similar or higher values in 16QAM MIMO with a CP. Dropping 
 1x1 QPSK but not for 2x2 16QAM, where the interference costs more than the CP saves.
 
 ![spectral efficiency](results/figures/7_spectral_efficiency.png)
-
-## Limits
-
-- The single-antenna DNNs were trained for about 18,000 steps; the report used 1,000,000. Longer
-  training may lower their errors, especially at 30 dB.
-- Each configuration was trained once (three times for the 64-pilot DNN), for 6 to 9 minutes except
-  the MIMO DNN (40). Small differences between DNN and CNN should not be over-read.
-- The DNN covers 8 of 64 subcarriers. A full receiver needs eight of them, as in the paper.
-- The report's Python code read channel files that are no longer available, so its exact curves
-  cannot be reproduced. The channel here is built from the Appendix A profile.
-- The report's Table 4.1 lists a CP of 32, its Python code uses 16. This project uses 16.
-- Training length is set in minutes, so retraining on other hardware gives slightly different results.
