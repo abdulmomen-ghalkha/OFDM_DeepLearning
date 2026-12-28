@@ -1,0 +1,130 @@
+diversity 0.0 {'lmmse/1': '2.36e-01', 'dnn/1': '2.45e-01', 'cnn/1': '2.50e-01', 'lmmse/2': '1.40e-01', 'dnn/2': '1.71e-01', 'cnn/2': '1.55e-01', 'lmmse/3': '8.88e-02', 'dnn/3': '1.23e-01', 'cnn/3': '1.02e-01', 'dnn-vote/3': '1.52e-01', 'lmmse/4': '5.72e-02', 'dnn/4': '9.09e-02', 'cnn/4': '6.90e-02', 'dnn-same-signal/1': '2.41e-01'}
+diversity 2.5 {'lmmse/1': '1.75e-01', 'dnn/1': '1.85e-01', 'cnn/1': '1.87e-01', 'lmmse/2': '8.09e-02', 'dnn/2': '1.08e-01', 'cnn/2': '9.08e-02', 'lmmse/3': '4.07e-02', 'dnn/3': '6.65e-02', 'cnn/3': '4.82e-02', 'dnn-vote/3': '9.14e-02', 'lmmse/4': '2.12e-02', 'dnn/4': '4.17e-02', 'cnn/4': '2.61e-02', 'dnn-same-signal/1': '1.80e-01'}
+diversity 5.0 {'lmmse/1': '1.21e-01', 'dnn/1': '1.29e-01', 'cnn/1': '1.30e-01', 'lmmse/2': '4.04e-02', 'dnn/2': '6.10e-02', 'cnn/2': '4.65e-02', 'lmmse/3': '1.50e-02', 'dnn/3': '2.99e-02', 'cnn/3': '1.81e-02', 'dnn-vote/3': '4.75e-02', 'lmmse/4': '5.63e-03', 'dnn/4': '1.51e-02', 'cnn/4': '7.38e-03', 'dnn-same-signal/1': '1.25e-01'}
+diversity 7.5 {'lmmse/1': '7.94e-02', 'dnn/1': '8.58e-02', 'cnn/1': '8.58e-02', 'lmmse/2': '1.82e-02', 'dnn/2': '3.06e-02', 'cnn/2': '2.10e-02', 'lmmse/3': '4.52e-03', 'dnn/3': '1.10e-02', 'cnn/3': '5.54e-03', 'dnn-vote/3': '2.15e-02', 'lmmse/4': '1.27e-03', 'dnn/4': '4.44e-03', 'cnn/4': '1.60e-03', 'dnn-same-signal/1': '8.25e-02'}
+diversity 10.0 {'lmmse/1': '4.90e-02', 'dnn/1': '5.32e-02', 'cnn/1': '5.34e-02', 'lmmse/2': '6.83e-03', 'dnn/2': '1.29e-02', 'cnn/2': '8.03e-03', 'lmmse/3': '1.07e-03', 'dnn/3': '3.20e-03', 'cnn/3': '1.37e-03', 'dnn-vote/3': '8.33e-03', 'lmmse/4': '2.11e-04', 'dnn/4': '9.38e-04', 'cnn/4': '2.69e-04', 'dnn-same-signal/1': '5.13e-02'}
+diversity 12.5 {'lmmse/1': '2.96e-02', 'dnn/1': '3.15e-02', 'cnn/1': '3.23e-02', 'lmmse/2': '2.59e-03', 'dnn/2': '5.09e-03', 'cnn/2': '3.02e-03', 'lmmse/3': '2.59e-04', 'dnn/3': '8.63e-04', 'cnn/3': '3.34e-04', 'dnn-vote/3': '2.97e-03', 'lmmse/4': '2.34e-05', 'dnn/4': '1.19e-04', 'cnn/4': '3.91e-05', 'dnn-same-signal/1': '3.05e-02'}
+diversity 15.0 {'lmmse/1': '1.73e-02', 'dnn/1': '1.84e-02', 'cnn/1': '1.88e-02', 'lmmse/2': '9.14e-04', 'dnn/2': '1.67e-03', 'cnn/2': '1.10e-03', 'lmmse/3': '5.00e-05', 'dnn/3': '1.61e-04', 'cnn/3': '5.00e-05', 'dnn-vote/3': '1.03e-03', 'lmmse/4': '0.00e+00', 'dnn/4': '1.72e-05', 'cnn/4': '1.56e-06', 'dnn-same-signal/1': '1.78e-02'}
+diversity 17.5 {'lmmse/1': '9.64e-03', 'dnn/1': '1.04e-02', 'cnn/1': '1.06e-02', 'lmmse/2': '2.87e-04', 'dnn/2': '4.63e-04', 'cnn/2': '3.50e-04', 'lmmse/3': '7.81e-06', 'dnn/3': '3.13e-05', 'cnn/3': '1.41e-05', 'dnn-vote/3': '3.17e-04', 'lmmse/4': '0.00e+00', 'dnn/4': '0.00e+00', 'cnn/4': '0.00e+00', 'dnn-same-signal/1': '1.00e-02'}
+diversity 20.0 {'lmmse/1': '5.78e-03', 'dnn/1': '6.17e-03', 'cnn/1': '6.25e-03', 'lmmse/2': '1.09e-04', 'dnn/2': '1.52e-04', 'cnn/2': '1.23e-04', 'lmmse/3': '0.00e+00', 'dnn/3': '1.56e-06', 'cnn/3': '0.00e+00', 'dnn-vote/3': '1.22e-04', 'lmmse/4': '0.00e+00', 'dnn/4': '0.00e+00', 'cnn/4': '0.00e+00', 'dnn-same-signal/1': '5.96e-03'}
+diversity 22.5 {'lmmse/1': '3.29e-03', 'dnn/1': '3.64e-03', 'cnn/1': '3.60e-03', 'lmmse/2': '2.19e-05', 'dnn/2': '3.44e-05', 'cnn/2': '2.66e-05', 'lmmse/3': '0.00e+00', 'dnn/3': '0.00e+00', 'cnn/3': '0.00e+00', 'dnn-vote/3': '2.97e-05', 'lmmse/4': '0.00e+00', 'dnn/4': '0.00e+00', 'cnn/4': '0.00e+00', 'dnn-same-signal/1': '3.50e-03'}
+diversity 25.0 {'lmmse/1': '1.81e-03', 'dnn/1': '2.07e-03', 'cnn/1': '2.01e-03', 'lmmse/2': '4.69e-06', 'dnn/2': '7.81e-06', 'cnn/2': '1.25e-05', 'lmmse/3': '0.00e+00', 'dnn/3': '0.00e+00', 'cnn/3': '0.00e+00', 'dnn-vote/3': '7.81e-06', 'lmmse/4': '0.00e+00', 'dnn/4': '0.00e+00', 'cnn/4': '0.00e+00', 'dnn-same-signal/1': '1.90e-03'}
+diversity 27.5 {'lmmse/1': '1.03e-03', 'dnn/1': '1.28e-03', 'cnn/1': '1.13e-03', 'lmmse/2': '0.00e+00', 'dnn/2': '1.56e-06', 'cnn/2': '0.00e+00', 'lmmse/3': '0.00e+00', 'dnn/3': '0.00e+00', 'cnn/3': '0.00e+00', 'dnn-vote/3': '6.25e-06', 'lmmse/4': '0.00e+00', 'dnn/4': '0.00e+00', 'cnn/4': '0.00e+00', 'dnn-same-signal/1': '1.17e-03'}
+diversity 30.0 {'lmmse/1': '5.84e-04', 'dnn/1': '8.41e-04', 'cnn/1': '6.38e-04', 'lmmse/2': '1.56e-06', 'dnn/2': '1.56e-06', 'cnn/2': '0.00e+00', 'lmmse/3': '0.00e+00', 'dnn/3': '0.00e+00', 'cnn/3': '0.00e+00', 'dnn-vote/3': '1.56e-06', 'lmmse/4': '0.00e+00', 'dnn/4': '0.00e+00', 'cnn/4': '0.00e+00', 'dnn-same-signal/1': '7.13e-04'}
+mimo2_qpsk 0.0 {'ls-dft': '3.15e-01', 'lmmse': '2.79e-01', 'perfect': '2.17e-01', 'lmmse+ml': '2.84e-01', 'perfect+ml': '2.20e-01', 'dnn': '3.07e-01', 'cnn': '3.10e-01'}
+mimo2_qpsk 2.5 {'ls-dft': '2.57e-01', 'lmmse': '2.21e-01', 'perfect': '1.69e-01', 'lmmse+ml': '2.23e-01', 'perfect+ml': '1.64e-01', 'dnn': '2.47e-01', 'cnn': '2.50e-01'}
+mimo2_qpsk 5.0 {'ls-dft': '1.97e-01', 'lmmse': '1.65e-01', 'perfect': '1.23e-01', 'lmmse+ml': '1.60e-01', 'perfect+ml': '1.08e-01', 'dnn': '1.86e-01', 'cnn': '1.87e-01'}
+mimo2_qpsk 7.5 {'ls-dft': '1.41e-01', 'lmmse': '1.17e-01', 'perfect': '8.30e-02', 'lmmse+ml': '9.98e-02', 'perfect+ml': '6.06e-02', 'dnn': '1.30e-01', 'cnn': '1.26e-01'}
+mimo2_qpsk 10.0 {'ls-dft': '9.83e-02', 'lmmse': '7.91e-02', 'perfect': '5.48e-02', 'lmmse+ml': '5.50e-02', 'perfect+ml': '3.01e-02', 'dnn': '8.73e-02', 'cnn': '7.84e-02'}
+mimo2_qpsk 12.5 {'ls-dft': '6.26e-02', 'lmmse': '4.91e-02', 'perfect': '3.27e-02', 'lmmse+ml': '2.44e-02', 'perfect+ml': '1.17e-02', 'dnn': '5.32e-02', 'cnn': '4.17e-02'}
+mimo2_qpsk 15.0 {'ls-dft': '3.86e-02', 'lmmse': '3.01e-02', 'perfect': '1.99e-02', 'lmmse+ml': '1.04e-02', 'perfect+ml': '4.97e-03', 'dnn': '3.21e-02', 'cnn': '2.17e-02'}
+mimo2_qpsk 17.5 {'ls-dft': '2.29e-02', 'lmmse': '1.79e-02', 'perfect': '1.14e-02', 'lmmse+ml': '3.64e-03', 'perfect+ml': '1.59e-03', 'dnn': '1.92e-02', 'cnn': '1.06e-02'}
+mimo2_qpsk 20.0 {'ls-dft': '1.34e-02', 'lmmse': '1.04e-02', 'perfect': '6.62e-03', 'lmmse+ml': '1.25e-03', 'perfect+ml': '4.38e-04', 'dnn': '1.22e-02', 'cnn': '5.28e-03'}
+mimo2_qpsk 22.5 {'ls-dft': '7.73e-03', 'lmmse': '6.08e-03', 'perfect': '3.93e-03', 'lmmse+ml': '4.03e-04', 'perfect+ml': '1.72e-04', 'dnn': '9.24e-03', 'cnn': '2.80e-03'}
+mimo2_qpsk 25.0 {'ls-dft': '4.16e-03', 'lmmse': '3.15e-03', 'perfect': '2.15e-03', 'lmmse+ml': '9.69e-05', 'perfect+ml': '6.25e-05', 'dnn': '7.42e-03', 'cnn': '1.59e-03'}
+mimo2_qpsk 27.5 {'ls-dft': '2.51e-03', 'lmmse': '1.91e-03', 'perfect': '1.27e-03', 'lmmse+ml': '5.00e-05', 'perfect+ml': '1.25e-05', 'dnn': '6.37e-03', 'cnn': '9.47e-04'}
+mimo2_qpsk 30.0 {'ls-dft': '1.40e-03', 'lmmse': '9.97e-04', 'perfect': '6.69e-04', 'lmmse+ml': '1.25e-05', 'perfect+ml': '1.25e-05', 'dnn': '5.96e-03', 'cnn': '4.41e-04'}
+p16 0.0 {'none': '5.00e-01', 'ls-linear': '3.58e-01', 'ls-spline': '3.55e-01', 'ls-dft': '3.11e-01', 'lmmse': '2.78e-01', 'perfect': '2.12e-01', 'dnn': '2.86e-01', 'cnn': '3.01e-01'}
+p16 2.5 {'none': '4.99e-01', 'ls-linear': '3.11e-01', 'ls-spline': '3.07e-01', 'ls-dft': '2.45e-01', 'lmmse': '2.14e-01', 'perfect': '1.57e-01', 'dnn': '2.22e-01', 'cnn': '2.32e-01'}
+p16 5.0 {'none': '5.00e-01', 'ls-linear': '2.66e-01', 'ls-spline': '2.63e-01', 'ls-dft': '1.80e-01', 'lmmse': '1.53e-01', 'perfect': '1.09e-01', 'dnn': '1.60e-01', 'cnn': '1.65e-01'}
+p16 7.5 {'none': '4.99e-01', 'ls-linear': '2.32e-01', 'ls-spline': '2.28e-01', 'ls-dft': '1.25e-01', 'lmmse': '1.03e-01', 'perfect': '7.07e-02', 'dnn': '1.09e-01', 'cnn': '1.09e-01'}
+p16 10.0 {'none': '5.00e-01', 'ls-linear': '2.03e-01', 'ls-spline': '1.99e-01', 'ls-dft': '8.03e-02', 'lmmse': '6.48e-02', 'perfect': '4.33e-02', 'dnn': '6.86e-02', 'cnn': '6.78e-02'}
+p16 12.5 {'none': '5.01e-01', 'ls-linear': '1.84e-01', 'ls-spline': '1.80e-01', 'ls-dft': '4.94e-02', 'lmmse': '3.95e-02', 'perfect': '2.58e-02', 'dnn': '4.17e-02', 'cnn': '4.01e-02'}
+p16 15.0 {'none': '4.99e-01', 'ls-linear': '1.72e-01', 'ls-spline': '1.67e-01', 'ls-dft': '2.87e-02', 'lmmse': '2.28e-02', 'perfect': '1.48e-02', 'dnn': '2.42e-02', 'cnn': '2.35e-02'}
+p16 17.5 {'none': '5.02e-01', 'ls-linear': '1.65e-01', 'ls-spline': '1.61e-01', 'ls-dft': '1.72e-02', 'lmmse': '1.35e-02', 'perfect': '8.87e-03', 'dnn': '1.44e-02', 'cnn': '1.43e-02'}
+p16 20.0 {'none': '5.00e-01', 'ls-linear': '1.60e-01', 'ls-spline': '1.56e-01', 'ls-dft': '9.78e-03', 'lmmse': '7.79e-03', 'perfect': '4.99e-03', 'dnn': '8.13e-03', 'cnn': '8.49e-03'}
+p16 22.5 {'none': '5.00e-01', 'ls-linear': '1.58e-01', 'ls-spline': '1.54e-01', 'ls-dft': '5.54e-03', 'lmmse': '4.29e-03', 'perfect': '2.72e-03', 'dnn': '4.53e-03', 'cnn': '4.87e-03'}
+p16 25.0 {'none': '5.00e-01', 'ls-linear': '1.56e-01', 'ls-spline': '1.51e-01', 'ls-dft': '3.27e-03', 'lmmse': '2.55e-03', 'perfect': '1.65e-03', 'dnn': '2.86e-03', 'cnn': '2.99e-03'}
+p16 27.5 {'none': '5.01e-01', 'ls-linear': '1.55e-01', 'ls-spline': '1.51e-01', 'ls-dft': '1.73e-03', 'lmmse': '1.37e-03', 'perfect': '9.17e-04', 'dnn': '1.73e-03', 'cnn': '1.70e-03'}
+p16 30.0 {'none': '5.00e-01', 'ls-linear': '1.55e-01', 'ls-spline': '1.50e-01', 'ls-dft': '1.00e-03', 'lmmse': '7.73e-04', 'perfect': '5.48e-04', 'dnn': '1.10e-03', 'cnn': '9.98e-04'}
+p8 0.0 {'none': '5.00e-01', 'ls-linear': '4.28e-01', 'ls-spline': '4.30e-01', 'ls-dft': '3.74e-01', 'lmmse': '3.35e-01', 'perfect': '2.12e-01', 'dnn': '3.53e-01', 'cnn': '3.58e-01'}
+p8 2.5 {'none': '4.99e-01', 'ls-linear': '4.06e-01', 'ls-spline': '4.08e-01', 'ls-dft': '3.34e-01', 'lmmse': '2.87e-01', 'perfect': '1.57e-01', 'dnn': '3.00e-01', 'cnn': '3.01e-01'}
+p8 5.0 {'none': '5.00e-01', 'ls-linear': '3.84e-01', 'ls-spline': '3.88e-01', 'ls-dft': '2.96e-01', 'lmmse': '2.42e-01', 'perfect': '1.09e-01', 'dnn': '2.45e-01', 'cnn': '2.41e-01'}
+p8 7.5 {'none': '4.99e-01', 'ls-linear': '3.68e-01', 'ls-spline': '3.71e-01', 'ls-dft': '2.66e-01', 'lmmse': '2.05e-01', 'perfect': '7.07e-02', 'dnn': '1.96e-01', 'cnn': '1.80e-01'}
+p8 10.0 {'none': '5.00e-01', 'ls-linear': '3.54e-01', 'ls-spline': '3.59e-01', 'ls-dft': '2.43e-01', 'lmmse': '1.80e-01', 'perfect': '4.33e-02', 'dnn': '1.57e-01', 'cnn': '1.27e-01'}
+p8 12.5 {'none': '5.01e-01', 'ls-linear': '3.42e-01', 'ls-spline': '3.47e-01', 'ls-dft': '2.26e-01', 'lmmse': '1.60e-01', 'perfect': '2.58e-02', 'dnn': '1.25e-01', 'cnn': '8.67e-02'}
+p8 15.0 {'none': '4.99e-01', 'ls-linear': '3.36e-01', 'ls-spline': '3.42e-01', 'ls-dft': '2.16e-01', 'lmmse': '1.49e-01', 'perfect': '1.48e-02', 'dnn': '1.04e-01', 'cnn': '5.82e-02'}
+p8 17.5 {'none': '5.02e-01', 'ls-linear': '3.34e-01', 'ls-spline': '3.39e-01', 'ls-dft': '2.11e-01', 'lmmse': '1.44e-01', 'perfect': '8.87e-03', 'dnn': '9.22e-02', 'cnn': '4.20e-02'}
+p8 20.0 {'none': '5.00e-01', 'ls-linear': '3.31e-01', 'ls-spline': '3.36e-01', 'ls-dft': '2.06e-01', 'lmmse': '1.38e-01', 'perfect': '4.99e-03', 'dnn': '8.42e-02', 'cnn': '3.29e-02'}
+p8 22.5 {'none': '5.00e-01', 'ls-linear': '3.30e-01', 'ls-spline': '3.35e-01', 'ls-dft': '2.05e-01', 'lmmse': '1.36e-01', 'perfect': '2.72e-03', 'dnn': '7.87e-02', 'cnn': '2.75e-02'}
+p8 25.0 {'none': '5.00e-01', 'ls-linear': '3.30e-01', 'ls-spline': '3.35e-01', 'ls-dft': '2.03e-01', 'lmmse': '1.35e-01', 'perfect': '1.65e-03', 'dnn': '7.65e-02', 'cnn': '2.57e-02'}
+p8 27.5 {'none': '5.01e-01', 'ls-linear': '3.28e-01', 'ls-spline': '3.33e-01', 'ls-dft': '2.02e-01', 'lmmse': '1.34e-01', 'perfect': '9.17e-04', 'dnn': '7.38e-02', 'cnn': '2.45e-02'}
+p8 30.0 {'none': '5.00e-01', 'ls-linear': '3.28e-01', 'ls-spline': '3.34e-01', 'ls-dft': '2.02e-01', 'lmmse': '1.34e-01', 'perfect': '5.48e-04', 'dnn': '7.36e-02', 'cnn': '2.43e-02'}
+nocp 0.0 {'none': '5.01e-01', 'ls-linear': '3.41e-01', 'ls-spline': '3.41e-01', 'ls-dft': '2.83e-01', 'lmmse': '2.66e-01', 'perfect': '2.42e-01', 'dnn': '2.73e-01', 'cnn': '2.70e-01'}
+nocp 2.5 {'none': '5.01e-01', 'ls-linear': '2.89e-01', 'ls-spline': '2.89e-01', 'ls-dft': '2.29e-01', 'lmmse': '2.14e-01', 'perfect': '1.94e-01', 'dnn': '2.14e-01', 'cnn': '2.10e-01'}
+nocp 5.0 {'none': '5.01e-01', 'ls-linear': '2.37e-01', 'ls-spline': '2.37e-01', 'ls-dft': '1.81e-01', 'lmmse': '1.68e-01', 'perfect': '1.51e-01', 'dnn': '1.58e-01', 'cnn': '1.56e-01'}
+nocp 7.5 {'none': '5.00e-01', 'ls-linear': '1.91e-01', 'ls-spline': '1.91e-01', 'ls-dft': '1.40e-01', 'lmmse': '1.30e-01', 'perfect': '1.16e-01', 'dnn': '1.10e-01', 'cnn': '1.10e-01'}
+nocp 10.0 {'none': '5.01e-01', 'ls-linear': '1.55e-01', 'ls-spline': '1.55e-01', 'ls-dft': '1.11e-01', 'lmmse': '1.02e-01', 'perfect': '9.06e-02', 'dnn': '7.18e-02', 'cnn': '7.46e-02'}
+nocp 12.5 {'none': '5.00e-01', 'ls-linear': '1.28e-01', 'ls-spline': '1.28e-01', 'ls-dft': '9.05e-02', 'lmmse': '8.28e-02', 'perfect': '7.27e-02', 'dnn': '4.52e-02', 'cnn': '4.99e-02'}
+nocp 15.0 {'none': '5.00e-01', 'ls-linear': '1.11e-01', 'ls-spline': '1.11e-01', 'ls-dft': '7.72e-02', 'lmmse': '7.09e-02', 'perfect': '6.16e-02', 'dnn': '2.82e-02', 'cnn': '3.51e-02'}
+nocp 17.5 {'none': '5.02e-01', 'ls-linear': '1.00e-01', 'ls-spline': '1.00e-01', 'ls-dft': '7.01e-02', 'lmmse': '6.42e-02', 'perfect': '5.52e-02', 'dnn': '1.77e-02', 'cnn': '2.63e-02'}
+nocp 20.0 {'none': '5.00e-01', 'ls-linear': '9.32e-02', 'ls-spline': '9.32e-02', 'ls-dft': '6.46e-02', 'lmmse': '5.88e-02', 'perfect': '5.09e-02', 'dnn': '1.16e-02', 'cnn': '2.12e-02'}
+nocp 22.5 {'none': '5.01e-01', 'ls-linear': '8.97e-02', 'ls-spline': '8.97e-02', 'ls-dft': '6.25e-02', 'lmmse': '5.66e-02', 'perfect': '4.92e-02', 'dnn': '8.45e-03', 'cnn': '1.87e-02'}
+nocp 25.0 {'none': '5.02e-01', 'ls-linear': '8.69e-02', 'ls-spline': '8.69e-02', 'ls-dft': '6.08e-02', 'lmmse': '5.50e-02', 'perfect': '4.72e-02', 'dnn': '6.51e-03', 'cnn': '1.74e-02'}
+nocp 27.5 {'none': '5.00e-01', 'ls-linear': '8.61e-02', 'ls-spline': '8.61e-02', 'ls-dft': '5.99e-02', 'lmmse': '5.41e-02', 'perfect': '4.61e-02', 'dnn': '5.41e-03', 'cnn': '1.72e-02'}
+nocp 30.0 {'none': '5.02e-01', 'ls-linear': '8.58e-02', 'ls-spline': '8.58e-02', 'ls-dft': '5.96e-02', 'lmmse': '5.44e-02', 'perfect': '4.64e-02', 'dnn': '4.95e-03', 'cnn': '1.67e-02'}
+clip 0.0 {'none': '5.00e-01', 'ls-linear': '3.52e-01', 'ls-spline': '3.52e-01', 'ls-dft': '2.93e-01', 'lmmse': '2.77e-01', 'perfect': '2.51e-01', 'dnn': '2.78e-01', 'cnn': '2.91e-01'}
+clip 2.5 {'none': '5.00e-01', 'ls-linear': '2.94e-01', 'ls-spline': '2.94e-01', 'ls-dft': '2.33e-01', 'lmmse': '2.19e-01', 'perfect': '1.96e-01', 'dnn': '2.19e-01', 'cnn': '2.30e-01'}
+clip 5.0 {'none': '5.00e-01', 'ls-linear': '2.34e-01', 'ls-spline': '2.34e-01', 'ls-dft': '1.75e-01', 'lmmse': '1.64e-01', 'perfect': '1.45e-01', 'dnn': '1.63e-01', 'cnn': '1.71e-01'}
+clip 7.5 {'none': '4.99e-01', 'ls-linear': '1.78e-01', 'ls-spline': '1.78e-01', 'ls-dft': '1.25e-01', 'lmmse': '1.15e-01', 'perfect': '1.01e-01', 'dnn': '1.14e-01', 'cnn': '1.21e-01'}
+clip 10.0 {'none': '5.00e-01', 'ls-linear': '1.26e-01', 'ls-spline': '1.26e-01', 'ls-dft': '8.35e-02', 'lmmse': '7.60e-02', 'perfect': '6.50e-02', 'dnn': '7.43e-02', 'cnn': '7.93e-02'}
+clip 12.5 {'none': '5.00e-01', 'ls-linear': '8.67e-02', 'ls-spline': '8.67e-02', 'ls-dft': '5.45e-02', 'lmmse': '4.84e-02', 'perfect': '4.03e-02', 'dnn': '4.61e-02', 'cnn': '5.07e-02'}
+clip 15.0 {'none': '4.99e-01', 'ls-linear': '5.65e-02', 'ls-spline': '5.65e-02', 'ls-dft': '3.50e-02', 'lmmse': '3.05e-02', 'perfect': '2.42e-02', 'dnn': '2.78e-02', 'cnn': '3.17e-02'}
+clip 17.5 {'none': '5.02e-01', 'ls-linear': '3.65e-02', 'ls-spline': '3.65e-02', 'ls-dft': '2.31e-02', 'lmmse': '1.95e-02', 'perfect': '1.45e-02', 'dnn': '1.69e-02', 'cnn': '2.02e-02'}
+clip 20.0 {'none': '5.00e-01', 'ls-linear': '2.26e-02', 'ls-spline': '2.26e-02', 'ls-dft': '1.53e-02', 'lmmse': '1.26e-02', 'perfect': '8.34e-03', 'dnn': '9.81e-03', 'cnn': '1.29e-02'}
+clip 22.5 {'none': '5.00e-01', 'ls-linear': '1.37e-02', 'ls-spline': '1.37e-02', 'ls-dft': '1.07e-02', 'lmmse': '8.42e-03', 'perfect': '4.57e-03', 'dnn': '5.49e-03', 'cnn': '8.12e-03'}
+clip 25.0 {'none': '5.00e-01', 'ls-linear': '8.57e-03', 'ls-spline': '8.57e-03', 'ls-dft': '8.40e-03', 'lmmse': '6.25e-03', 'perfect': '2.73e-03', 'dnn': '3.34e-03', 'cnn': '5.98e-03'}
+clip 27.5 {'none': '5.01e-01', 'ls-linear': '5.35e-03', 'ls-spline': '5.35e-03', 'ls-dft': '6.77e-03', 'lmmse': '4.97e-03', 'perfect': '1.51e-03', 'dnn': '1.90e-03', 'cnn': '4.64e-03'}
+clip 30.0 {'none': '5.00e-01', 'ls-linear': '3.34e-03', 'ls-spline': '3.34e-03', 'ls-dft': '5.99e-03', 'lmmse': '4.11e-03', 'perfect': '8.92e-04', 'dnn': '1.25e-03', 'cnn': '3.96e-03'}
+p64 0.0 {'none': '5.00e-01', 'ls-linear': '3.11e-01', 'ls-spline': '3.11e-01', 'ls-dft': '2.50e-01', 'lmmse': '2.35e-01', 'perfect': '2.12e-01', 'dnn': '2.44e-01', 'cnn': '2.49e-01', 'dnn-seed1': '2.44e-01', 'dnn-seed2': '2.44e-01', 'dnn-majority': '2.40e-01'}
+p64 2.5 {'none': '4.99e-01', 'ls-linear': '2.45e-01', 'ls-spline': '2.45e-01', 'ls-dft': '1.87e-01', 'lmmse': '1.74e-01', 'perfect': '1.57e-01', 'dnn': '1.83e-01', 'cnn': '1.86e-01', 'dnn-seed1': '1.84e-01', 'dnn-seed2': '1.84e-01', 'dnn-majority': '1.79e-01'}
+p64 5.0 {'none': '5.00e-01', 'ls-linear': '1.81e-01', 'ls-spline': '1.81e-01', 'ls-dft': '1.31e-01', 'lmmse': '1.21e-01', 'perfect': '1.09e-01', 'dnn': '1.30e-01', 'cnn': '1.30e-01', 'dnn-seed1': '1.30e-01', 'dnn-seed2': '1.30e-01', 'dnn-majority': '1.26e-01'}
+p64 7.5 {'none': '4.99e-01', 'ls-linear': '1.25e-01', 'ls-spline': '1.25e-01', 'ls-dft': '8.60e-02', 'lmmse': '7.96e-02', 'perfect': '7.07e-02', 'dnn': '8.61e-02', 'cnn': '8.57e-02', 'dnn-seed1': '8.60e-02', 'dnn-seed2': '8.58e-02', 'dnn-majority': '8.28e-02'}
+p64 10.0 {'none': '5.00e-01', 'ls-linear': '7.97e-02', 'ls-spline': '7.97e-02', 'ls-dft': '5.35e-02', 'lmmse': '4.95e-02', 'perfect': '4.33e-02', 'dnn': '5.37e-02', 'cnn': '5.33e-02', 'dnn-seed1': '5.35e-02', 'dnn-seed2': '5.34e-02', 'dnn-majority': '5.14e-02'}
+p64 12.5 {'none': '5.01e-01', 'ls-linear': '4.98e-02', 'ls-spline': '4.98e-02', 'ls-dft': '3.20e-02', 'lmmse': '2.92e-02', 'perfect': '2.58e-02', 'dnn': '3.15e-02', 'cnn': '3.20e-02', 'dnn-seed1': '3.15e-02', 'dnn-seed2': '3.15e-02', 'dnn-majority': '3.02e-02'}
+p64 15.0 {'none': '4.99e-01', 'ls-linear': '2.90e-02', 'ls-spline': '2.90e-02', 'ls-dft': '1.85e-02', 'lmmse': '1.68e-02', 'perfect': '1.48e-02', 'dnn': '1.80e-02', 'cnn': '1.84e-02', 'dnn-seed1': '1.80e-02', 'dnn-seed2': '1.79e-02', 'dnn-majority': '1.73e-02'}
+p64 17.5 {'none': '5.02e-01', 'ls-linear': '1.72e-02', 'ls-spline': '1.72e-02', 'ls-dft': '1.10e-02', 'lmmse': '1.01e-02', 'perfect': '8.87e-03', 'dnn': '1.06e-02', 'cnn': '1.09e-02', 'dnn-seed1': '1.07e-02', 'dnn-seed2': '1.07e-02', 'dnn-majority': '1.03e-02'}
+p64 20.0 {'none': '5.00e-01', 'ls-linear': '9.84e-03', 'ls-spline': '9.84e-03', 'ls-dft': '6.14e-03', 'lmmse': '5.63e-03', 'perfect': '4.99e-03', 'dnn': '6.00e-03', 'cnn': '6.11e-03', 'dnn-seed1': '6.02e-03', 'dnn-seed2': '6.02e-03', 'dnn-majority': '5.85e-03'}
+p64 22.5 {'none': '5.00e-01', 'ls-linear': '5.52e-03', 'ls-spline': '5.52e-03', 'ls-dft': '3.35e-03', 'lmmse': '3.05e-03', 'perfect': '2.72e-03', 'dnn': '3.36e-03', 'cnn': '3.33e-03', 'dnn-seed1': '3.40e-03', 'dnn-seed2': '3.35e-03', 'dnn-majority': '3.18e-03'}
+p64 25.0 {'none': '5.00e-01', 'ls-linear': '3.15e-03', 'ls-spline': '3.15e-03', 'ls-dft': '2.10e-03', 'lmmse': '1.86e-03', 'perfect': '1.65e-03', 'dnn': '2.09e-03', 'cnn': '2.09e-03', 'dnn-seed1': '2.12e-03', 'dnn-seed2': '2.13e-03', 'dnn-majority': '1.97e-03'}
+p64 27.5 {'none': '5.01e-01', 'ls-linear': '1.79e-03', 'ls-spline': '1.79e-03', 'ls-dft': '1.12e-03', 'lmmse': '1.00e-03', 'perfect': '9.17e-04', 'dnn': '1.21e-03', 'cnn': '1.12e-03', 'dnn-seed1': '1.23e-03', 'dnn-seed2': '1.25e-03', 'dnn-majority': '1.10e-03'}
+p64 30.0 {'none': '5.00e-01', 'ls-linear': '1.03e-03', 'ls-spline': '1.03e-03', 'ls-dft': '6.64e-04', 'lmmse': '6.03e-04', 'perfect': '5.48e-04', 'dnn': '8.42e-04', 'cnn': '6.73e-04', 'dnn-seed1': '8.69e-04', 'dnn-seed2': '8.41e-04', 'dnn-majority': '7.37e-04'}
+mimo2_16qam 0.0 {'ls-dft': '3.91e-01', 'lmmse': '3.74e-01', 'perfect': '3.30e-01', 'lmmse+ml': '3.81e-01', 'perfect+ml': '3.38e-01', 'cnn': '3.84e-01'}
+mimo2_16qam 2.5 {'ls-dft': '3.50e-01', 'lmmse': '3.29e-01', 'perfect': '2.88e-01', 'lmmse+ml': '3.38e-01', 'perfect+ml': '2.95e-01', 'cnn': '3.42e-01'}
+mimo2_16qam 5.0 {'ls-dft': '3.05e-01', 'lmmse': '2.83e-01', 'perfect': '2.43e-01', 'lmmse+ml': '2.90e-01', 'perfect+ml': '2.49e-01', 'cnn': '2.96e-01'}
+mimo2_16qam 7.5 {'ls-dft': '2.58e-01', 'lmmse': '2.36e-01', 'perfect': '1.99e-01', 'lmmse+ml': '2.42e-01', 'perfect+ml': '2.00e-01', 'cnn': '2.49e-01'}
+mimo2_16qam 10.0 {'ls-dft': '2.10e-01', 'lmmse': '1.88e-01', 'perfect': '1.53e-01', 'lmmse+ml': '1.89e-01', 'perfect+ml': '1.50e-01', 'cnn': '2.01e-01'}
+mimo2_16qam 12.5 {'ls-dft': '1.63e-01', 'lmmse': '1.42e-01', 'perfect': '1.12e-01', 'lmmse+ml': '1.36e-01', 'perfect+ml': '9.95e-02', 'cnn': '1.55e-01'}
+mimo2_16qam 15.0 {'ls-dft': '1.20e-01', 'lmmse': '1.03e-01', 'perfect': '7.68e-02', 'lmmse+ml': '8.85e-02', 'perfect+ml': '5.85e-02', 'cnn': '1.13e-01'}
+mimo2_16qam 17.5 {'ls-dft': '8.18e-02', 'lmmse': '6.81e-02', 'perfect': '4.90e-02', 'lmmse+ml': '4.92e-02', 'perfect+ml': '2.94e-02', 'cnn': '7.59e-02'}
+mimo2_16qam 20.0 {'ls-dft': '5.39e-02', 'lmmse': '4.39e-02', 'perfect': '3.04e-02', 'lmmse+ml': '2.40e-02', 'perfect+ml': '1.31e-02', 'cnn': '4.97e-02'}
+mimo2_16qam 22.5 {'ls-dft': '3.34e-02', 'lmmse': '2.70e-02', 'perfect': '1.81e-02', 'lmmse+ml': '1.01e-02', 'perfect+ml': '5.28e-03', 'cnn': '3.06e-02'}
+mimo2_16qam 25.0 {'ls-dft': '1.94e-02', 'lmmse': '1.53e-02', 'perfect': '1.02e-02', 'lmmse+ml': '3.83e-03', 'perfect+ml': '1.66e-03', 'cnn': '1.78e-02'}
+mimo2_16qam 27.5 {'ls-dft': '1.15e-02', 'lmmse': '9.02e-03', 'perfect': '5.99e-03', 'lmmse+ml': '1.47e-03', 'perfect+ml': '6.16e-04', 'cnn': '1.06e-02'}
+mimo2_16qam 30.0 {'ls-dft': '6.50e-03', 'lmmse': '5.15e-03', 'perfect': '3.33e-03', 'lmmse+ml': '4.05e-04', 'perfect+ml': '1.48e-04', 'cnn': '5.96e-03'}
+mimo2_16qam_nocp 0.0 {'ls-dft': '4.13e-01', 'lmmse': '3.96e-01', 'perfect': '3.52e-01', 'lmmse+ml': '4.02e-01', 'perfect+ml': '3.61e-01', 'cnn': '4.05e-01'}
+mimo2_16qam_nocp 2.5 {'ls-dft': '3.80e-01', 'lmmse': '3.61e-01', 'perfect': '3.19e-01', 'lmmse+ml': '3.69e-01', 'perfect+ml': '3.28e-01', 'cnn': '3.70e-01'}
+mimo2_16qam_nocp 5.0 {'ls-dft': '3.48e-01', 'lmmse': '3.28e-01', 'perfect': '2.87e-01', 'lmmse+ml': '3.38e-01', 'perfect+ml': '2.95e-01', 'cnn': '3.36e-01'}
+mimo2_16qam_nocp 7.5 {'ls-dft': '3.18e-01', 'lmmse': '2.99e-01', 'perfect': '2.57e-01', 'lmmse+ml': '3.08e-01', 'perfect+ml': '2.65e-01', 'cnn': '3.05e-01'}
+mimo2_16qam_nocp 10.0 {'ls-dft': '2.91e-01', 'lmmse': '2.73e-01', 'perfect': '2.33e-01', 'lmmse+ml': '2.81e-01', 'perfect+ml': '2.39e-01', 'cnn': '2.78e-01'}
+mimo2_16qam_nocp 12.5 {'ls-dft': '2.71e-01', 'lmmse': '2.56e-01', 'perfect': '2.16e-01', 'lmmse+ml': '2.63e-01', 'perfect+ml': '2.22e-01', 'cnn': '2.54e-01'}
+mimo2_16qam_nocp 15.0 {'ls-dft': '2.54e-01', 'lmmse': '2.41e-01', 'perfect': '2.01e-01', 'lmmse+ml': '2.48e-01', 'perfect+ml': '2.05e-01', 'cnn': '2.37e-01'}
+mimo2_16qam_nocp 17.5 {'ls-dft': '2.46e-01', 'lmmse': '2.33e-01', 'perfect': '1.93e-01', 'lmmse+ml': '2.39e-01', 'perfect+ml': '1.97e-01', 'cnn': '2.26e-01'}
+mimo2_16qam_nocp 20.0 {'ls-dft': '2.40e-01', 'lmmse': '2.28e-01', 'perfect': '1.89e-01', 'lmmse+ml': '2.35e-01', 'perfect+ml': '1.92e-01', 'cnn': '2.20e-01'}
+mimo2_16qam_nocp 22.5 {'ls-dft': '2.35e-01', 'lmmse': '2.24e-01', 'perfect': '1.84e-01', 'lmmse+ml': '2.30e-01', 'perfect+ml': '1.87e-01', 'cnn': '2.15e-01'}
+mimo2_16qam_nocp 25.0 {'ls-dft': '2.35e-01', 'lmmse': '2.24e-01', 'perfect': '1.85e-01', 'lmmse+ml': '2.29e-01', 'perfect+ml': '1.89e-01', 'cnn': '2.15e-01'}
+mimo2_16qam_nocp 27.5 {'ls-dft': '2.31e-01', 'lmmse': '2.21e-01', 'perfect': '1.82e-01', 'lmmse+ml': '2.27e-01', 'perfect+ml': '1.85e-01', 'cnn': '2.14e-01'}
+mimo2_16qam_nocp 30.0 {'ls-dft': '2.34e-01', 'lmmse': '2.23e-01', 'perfect': '1.83e-01', 'lmmse+ml': '2.29e-01', 'perfect+ml': '1.87e-01', 'cnn': '2.17e-01'}
+mimo4_16qam 0.0 {'ls-dft': '3.95e-01', 'lmmse': '3.77e-01', 'perfect': '3.33e-01', 'cnn': '3.90e-01'}
+mimo4_16qam 2.5 {'ls-dft': '3.55e-01', 'lmmse': '3.34e-01', 'perfect': '2.93e-01', 'cnn': '3.49e-01'}
+mimo4_16qam 5.0 {'ls-dft': '3.11e-01', 'lmmse': '2.88e-01', 'perfect': '2.51e-01', 'cnn': '3.05e-01'}
+mimo4_16qam 7.5 {'ls-dft': '2.67e-01', 'lmmse': '2.44e-01', 'perfect': '2.09e-01', 'cnn': '2.61e-01'}
+mimo4_16qam 10.0 {'ls-dft': '2.24e-01', 'lmmse': '2.02e-01', 'perfect': '1.70e-01', 'cnn': '2.19e-01'}
+mimo4_16qam 12.5 {'ls-dft': '1.83e-01', 'lmmse': '1.63e-01', 'perfect': '1.32e-01', 'cnn': '1.79e-01'}
+mimo4_16qam 15.0 {'ls-dft': '1.42e-01', 'lmmse': '1.24e-01', 'perfect': '9.69e-02', 'cnn': '1.39e-01'}
+mimo4_16qam 17.5 {'ls-dft': '1.06e-01', 'lmmse': '9.02e-02', 'perfect': '6.69e-02', 'cnn': '1.03e-01'}
+mimo4_16qam 20.0 {'ls-dft': '7.39e-02', 'lmmse': '6.11e-02', 'perfect': '4.34e-02', 'cnn': '7.22e-02'}
+mimo4_16qam 22.5 {'ls-dft': '4.87e-02', 'lmmse': '3.91e-02', 'perfect': '2.68e-02', 'cnn': '4.74e-02'}
+mimo4_16qam 25.0 {'ls-dft': '3.09e-02', 'lmmse': '2.45e-02', 'perfect': '1.64e-02', 'cnn': '3.02e-02'}
+mimo4_16qam 27.5 {'ls-dft': '1.85e-02', 'lmmse': '1.44e-02', 'perfect': '9.36e-03', 'cnn': '1.81e-02'}
+mimo4_16qam 30.0 {'ls-dft': '1.07e-02', 'lmmse': '8.18e-03', 'perfect': '5.22e-03', 'cnn': '1.04e-02'}
