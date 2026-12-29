@@ -12,6 +12,16 @@ network (DNN), and shows that it holds up better than LS and MMSE with few pilot
 prefix (CP) and under clipping. This repository implements that receiver and those experiments in
 PyTorch.
 
+It also compares that receiver with those of two recent papers that cite it:
+
+> M. Honkala, D. Korpi, E. Raninen and J. M. J. Huttunen, "EqDeepRx: Learning a Scalable MIMO
+> Receiver," arXiv preprint, 2026.
+> [arXiv:2602.11834](https://arxiv.org/abs/2602.11834)
+
+> Y. Kawai and R. Koodli, "A Unified Transformer Architecture for Low-Latency and Scalable Wireless
+> Signal Processing," arXiv preprint, 2025.
+> [arXiv:2508.17960](https://arxiv.org/abs/2508.17960)
+
 **Added here**
 
 - **CNN receiver** for the whole band and any antenna count, combining classical detection with a learned correction
@@ -119,14 +129,11 @@ ML detection is not run for 4x4 16QAM because its search space is too large. The
 
 ### Comparison with recent receivers
 
-Two receivers from papers that cite Ye et al.:
+The two papers are cited in full at the top.
 
-- **EqDeepRx**: M. Honkala et al., "EqDeepRx: Learning a Scalable MIMO Receiver," 2026,
-  [arXiv:2602.11834](https://arxiv.org/abs/2602.11834). Learned channel denoising, two classical
+- **EqDeepRx** (Honkala et al., [arXiv:2602.11834](https://arxiv.org/abs/2602.11834)): learned channel denoising, two classical
   equalisers, then a network applied to each MIMO layer. 116,000 parameters.
-- **Transformer**: Y. Kawai and R. Koodli, "A Unified Transformer Architecture for Low-Latency and Scalable
-  Wireless Signal Processing," 2025, [arXiv:2508.17960](https://arxiv.org/abs/2508.17960). Works directly on
-  the received samples without a channel estimate. 564,000 parameters.
+- **Transformer** (Kawai and Koodli, [arXiv:2508.17960](https://arxiv.org/abs/2508.17960)): works directly on the received samples without a channel estimate. 564,000 parameters.
 
 No official code was found, so both are rebuilt from the papers and adapted to this link; `ofdm/sota.py`
 lists every change. The numbers below are for these versions, not for the original systems.
