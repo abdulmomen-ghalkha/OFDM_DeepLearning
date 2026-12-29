@@ -16,6 +16,9 @@ STYLE = {
     "lmmse": ("MMSE", "#00b894", "^", "-"),
     "dnn": ("DNN", "#f2a600", "D", "-"),
     "cnn": ("CNN", "#ee7fac", "P", "-"),
+    "cnn-20k": ("CNN (ours)", "#ee7fac", "P", "-"),
+    "eqdeeprx": ("EqDeepRx, 2026", INK, "o", "-"),
+    "transformer": ("Transformer, 2025", "#a8321a", "s", "-"),
     "dnn-majority": ("3 DNNs, majority vote", "#6a4ce2", "*", "-"),
     "lmmse+ml": ("MMSE est. + ML detector", "#6a4ce2", "*", "-"),
     "perfect": ("Perfect channel knowledge", MUTED, None, "--"),
@@ -59,8 +62,10 @@ def panels(names, keys, fname, title, metric="ber", ylim=(1e-4, 1), labels=None,
             ax.set_ylim(0)
         else:
             ax.set_yscale("log"); ax.set_ylim(*ylim)
-    for ax in axs[-1]:
-        ax.set_xlabel("SNR (dB)")
+    for ax in axs.flat[len(names):]:
+        ax.set_visible(False)
+    for ax in axs.flat[max(0, len(names) - cols):len(names)]:
+        ax.set_xlabel("SNR (dB)"); ax.tick_params(labelbottom=True)
     for ax in axs[:, 0]:
         ax.set_ylabel("Spectral efficiency (bit/s/Hz)" if metric == "se" else "Bit error rate")
     h = {}
@@ -106,6 +111,28 @@ def diversity():
     fig.savefig(FIG / "5_diversity.png"); plt.close(fig)
 
 
+def unseen_pilots():
+    """The same receivers with the pilot sequence of their training and with other sequences."""
+    d = data("unseen_pilots")
+    keys = ["lmmse", "dnn", "transformer", "eqdeeprx", "cnn-20k"]
+    fig, axs = plt.subplots(1, len(d["links"]), figsize=(13, 3.4), sharey=True, sharex=True, layout="constrained")
+    for ax, (n, c) in zip(axs, d["links"].items()):
+        for i, k in enumerate(keys[::-1]):
+            if k in c["trained"]:
+                a, b = c["trained"][k]["ber"], c["unseen"][k]["ber"]
+                ax.plot([a, b], [i, i], color="#bbbbbb", lw=2, zorder=1)
+                ax.scatter(a, i, s=60, color="white", ec=STYLE[k][1], lw=2, zorder=2)
+                ax.scatter(b, i, s=60, color=STYLE[k][1], ec="white", lw=0.8, zorder=3)
+        ax.set_xscale("log"); ax.set_xlim(2e-3, 1); ax.set_title(TITLE[n], fontsize=11, loc="left")
+        ax.set_yticks(range(len(keys)), [STYLE[k][0] for k in keys[::-1]], color=INK); ax.grid(axis="y", visible=False)
+        ax.set_xlabel("Bit error rate"); ax.margins(y=0.12)
+    dot = lambda **k: plt.Line2D([], [], ls="", marker="o", ms=8, **k)
+    fig.legend([dot(mfc="white", mec=MUTED, mew=2), dot(color=MUTED)], ["Pilot sequence used in training", "Other pilot sequences"],
+               loc="outside lower center", ncols=2)
+    fig.suptitle(f"Changing the pilot sequence, {d['snr_db']:g} dB SNR", x=0.01, ha="left", fontsize=13, fontweight="semibold")
+    fig.savefig(FIG / "10_unseen_pilots.png"); plt.close(fig)
+
+
 def se_ladder():
     """CNN receiver on every link: which transmission setup carries most at each SNR."""
     links = [("p64", "1x1 QPSK, 64 pilots (Ye et al. setup)"), ("p16", "1x1 QPSK, 16 pilots"), ("mimo2_qpsk", "2x2 QPSK"),
@@ -140,4 +167,8 @@ def main():
     se_ladder()
     panels(mimo, ["ls-dft", "lmmse", "lmmse+ml", "cnn", "perfect+ml"], "8_mimo_se_by_receiver.png",
            "MIMO spectral efficiency by receiver", "se", cols=2, labels=lab)
+    panels(["p8", "nocp", "clip", "mimo2_qpsk", "mimo2_16qam"], ["lmmse", "lmmse+ml", "dnn", "transformer", "eqdeeprx", "cnn-20k"],
+           "9_recent_receivers.png", "Recent receivers, tested with the pilot sequence used in training", cols=3,
+           labels={"lmmse": "MMSE + linear detector", "lmmse+ml": "MMSE + ML detector", "dnn": "DNN (Ye et al.)"})
+    unseen_pilots()
     print("figures written to", FIG)

@@ -19,18 +19,22 @@ CKPT = ROOT / "checkpoints"
 DEFAULTS = {
     "dnn": dict(minutes=15.0, batch=1000, lr=1e-3, snr=(25.0, 25.0)),
     "cnn": dict(minutes=15.0, batch=128, lr=2e-3, snr=(0.0, 30.0)),
+    "eqdeeprx": dict(minutes=15.0, batch=128, lr=2e-3, snr=(0.0, 30.0)),
+    "transformer": dict(minutes=15.0, batch=128, lr=5e-4, snr=(0.0, 30.0)),
 }
 
 
 def train(name, tag="", **over):
-    """The budget is wall-clock minutes; the learning rate schedule follows the elapsed fraction."""
+    """The budget is wall-clock minutes or, if `steps` is given, a number of steps. Steps are the
+    fairer budget for comparisons: they do not depend on the computer's speed, load or sleep.
+    The learning rate schedule follows the used fraction of the budget."""
     link_name, kind, seed = RUNS[name]
     link, cfg = LINKS[link_name], {**DEFAULTS[kind], **{k: v for k, v in over.items() if v is not None}}
     torch.manual_seed(1000 + seed)
     net = build(kind, link)
     opt = (torch.optim.RMSprop if kind == "dnn" else torch.optim.Adam)(net.parameters(), lr=cfg["lr"])
     t0, step, log, run_loss = time.time(), 0, [], torch.zeros(())
-    while (frac := (time.time() - t0) / 60 / cfg["minutes"]) < 1:
+    while (frac := step / cfg["steps"] if cfg.get("steps") else (time.time() - t0) / 60 / cfg["minutes"]) < 1:
         if kind == "dnn":
             lr = cfg["lr"] / 5 ** sum(frac > f for f in (0.5, 0.75, 0.9))
         else:
@@ -50,6 +54,8 @@ def train(name, tag="", **over):
             log.append((step, mean))
             print(f"{name}{tag} step {step} loss {mean:.5f} lr {lr:.1e} {frac:.0%}", flush=True)
             run_loss = torch.zeros(())
+    if cfg.get("steps"):
+        cfg["minutes"] = round((time.time() - t0) / 60, 1)         # for the record
     CKPT.mkdir(exist_ok=True)
     torch.save(dict(state=net.state_dict(), link=link.to_dict(), kind=kind, seed=seed, cfg=cfg, steps=step, log=log),
                CKPT / f"{name}{tag}.pt")

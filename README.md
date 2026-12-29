@@ -18,6 +18,7 @@ PyTorch.
 - **MIMO**: 2x2 and 4x4 spatial multiplexing with QPSK and 16QAM, with linear and maximum-likelihood baselines
 - **Receive diversity**: one network per receive antenna, with their outputs combined
 - **Spectral efficiency** of every setup after pilot and CP overhead
+- **Comparison with recent receivers** that cite the paper: EqDeepRx (2026) and a unified transformer (2025), also with unseen pilot sequences
 - **A 16-pilot case and stronger baselines**: MMSE with the true channel statistics, and LS limited to the channel length
 
 ## Use
@@ -27,6 +28,7 @@ pip install -r requirements.txt
 python run.py list                                  # all configured runs
 python run.py train --model cnn --minutes 9         # or --model dnn, or run names such as p64_dnn
 python run.py train mimo2_qpsk_dnn --minutes 40     # this one needs longer
+python run.py train p8_eqdeeprx --steps 20000        # or --model transformer; independent of the computer's speed
 python run.py eval                                  # all links; or name some: p64 diversity; --quick = 10x fewer frames
 python run.py plot                                  # figures into results/figures/
 python -m pytest tests
@@ -41,6 +43,7 @@ Every plotted number is in `results/summary.csv`.
 | `ofdm/phy.py` | transmitter, channel, noise, clipping |
 | `ofdm/classical.py` | LS and MMSE estimation, linear and maximum-likelihood (ML) detection |
 | `ofdm/models.py` | the DNN and the CNN |
+| `ofdm/sota.py` | EqDeepRx and the transformer |
 | `ofdm/diversity.py` | N receive antennas, one network per antenna |
 | `ofdm/experiments.py` | every link and training run |
 
@@ -75,7 +78,8 @@ Bit error rate (BER) on subcarriers 8-15: 40,000 frames per point for one antenn
 | Clipping at 1 dB | 0.0060 | 0.0041 | **0.0013** | 0.0040 |
 
 With enough pilots and an undistorted signal, the networks come close to MMSE but do not beat it.
-They win when the classical model breaks down: too few pilots, no CP, or clipping.
+They win when the classical model breaks down: too few pilots, no CP, or clipping. The DNN reaches
+this only with the pilot sequence it was trained on, see [below](#unseen-pilot-sequences).
 
 ![pilots](results/figures/3_pilots.png)
 ![cp and clipping](results/figures/4_cp_and_clipping.png)
@@ -112,6 +116,65 @@ ML detection is not run for 4x4 16QAM because its search space is too large. The
 94,000 training steps; after 3,300 it was still at 0.17. It levels off near 0.006 at high SNR.
 
 ![mimo](results/figures/6_mimo_ber.png)
+
+### Comparison with recent receivers
+
+Two receivers from papers that cite Ye et al.:
+
+- **EqDeepRx**: M. Honkala et al., "EqDeepRx: Learning a Scalable MIMO Receiver," 2026,
+  [arXiv:2602.11834](https://arxiv.org/abs/2602.11834). Learned channel denoising, two classical
+  equalisers, then a network applied to each MIMO layer. 116,000 parameters.
+- **Transformer**: Y. Kawai and R. Koodli, "A Unified Transformer Architecture for Low-Latency and Scalable
+  Wireless Signal Processing," 2025, [arXiv:2508.17960](https://arxiv.org/abs/2508.17960). Works directly on
+  the received samples without a channel estimate. 564,000 parameters.
+
+No official code was found, so both are rebuilt from the papers and adapted to this link; `ofdm/sota.py`
+lists every change. The numbers below are for these versions, not for the original systems.
+They and the CNN (173,000 to 187,000 parameters) are trained for 20,000 steps of 128 frames. The CNN results in the other
+sections come from a shorter training. The DNN is trained as described in Setup.
+
+BER at 20 dB; bold marks the best, and results within its statistical error:
+
+| | 8 pilots | No CP | Clipping | 2x2 QPSK | 2x2 16QAM |
+|---|---|---|---|---|---|
+| MMSE + linear | 0.138 | 0.0588 | 0.0126 | 0.0104 | 0.0439 |
+| MMSE + ML | - | - | - | **0.0013** | **0.0240** |
+| DNN (Ye et al.) | 0.0842 | 0.0116 | **0.0098** | 0.0122 | - |
+| Transformer | **0.0127** | 0.0150 | 0.0104 | 0.0110 | 0.0957 |
+| EqDeepRx | 0.0164 | **0.0065** | **0.0099** | 0.0072 | 0.0464 |
+| CNN (ours) | 0.0158 | 0.0127 | 0.0112 | 0.0036 | 0.0476 |
+
+- **8 pilots**: all three newer receivers are far ahead of MMSE and the DNN. The transformer is best.
+- **No CP**: EqDeepRx has about half the errors of the next best receiver.
+- **Clipping**: the learned receivers differ little; the DNN curve lies under the EqDeepRx curve.
+- **2x2**: MMSE with ML detection remains best. The CNN is the best learned receiver for QPSK. For 16QAM no learned
+  receiver beats even the linear detector, and the transformer probably needs longer training.
+
+![recent receivers](results/figures/9_recent_receivers.png)
+
+#### Unseen pilot sequences
+
+Every receiver above was trained and tested with one fixed pilot sequence. Here the sequence changes
+in the test only. BER at 20 dB, training sequence → other sequences (10,000 frames):
+
+| | 8 pilots | No CP | Clipping | 2x2 QPSK | 2x2 16QAM |
+|---|---|---|---|---|---|
+| MMSE + linear | 0.138 → 0.139 | 0.0587 → 0.0633 | 0.0130 → 0.0109 | 0.0107 → 0.0103 | 0.0442 → 0.0441 |
+| DNN (Ye et al.) | 0.0832 → 0.480 | 0.0111 → 0.507 | 0.0099 → 0.507 | 0.0123 → 0.518 | - |
+| Transformer | 0.0132 → 0.181 | 0.0151 → 0.212 | 0.0105 → 0.230 | 0.0110 → 0.322 | 0.0963 → 0.375 |
+| EqDeepRx | 0.0164 → 0.0173 | 0.0067 → 0.0431 | 0.0099 → 0.0143 | 0.0072 → 0.0071 | 0.0462 → 0.0465 |
+| CNN (ours) | 0.0157 → 0.0159 | 0.0126 → 0.0294 | 0.0112 → 0.0124 | 0.0037 → 0.0036 | 0.0473 → 0.0470 |
+
+- **The DNN** is never told the pilots, so it only works with the sequence it was trained on.
+- **The transformer** is given the pilots but has seen only one sequence, so it fails as well.
+- **EqDeepRx and the CNN** start from an LS estimate, which removes the pilots. With undistorted signals they keep
+  their performance. Without a CP both lose much of their gain, and EqDeepRx loses its lead to the CNN. Under
+  clipping both end up no better than MMSE.
+
+So part of the gains without a CP and under clipping comes from knowing the pilot sequence in advance.
+Training on random sequences might change this; it has not been tested here.
+
+![unseen pilots](results/figures/10_unseen_pilots.png)
 
 ### Spectral efficiency (bit/s/Hz)
 

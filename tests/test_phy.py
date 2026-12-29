@@ -93,3 +93,20 @@ def test_receive_diversity():
     assert ((mrc > 0) == (comb > 0)).float().mean() > 0.9999
     e = lambda l: ((l > 0) != (s["bits"] > .5))[:, 1].float().mean().item()
     assert e(comb) < 0.1 * e(single(antennas(s, 1)))
+
+
+@pytest.mark.parametrize("kind", ["eqdeeprx", "transformer"])
+@pytest.mark.parametrize("name", ["p8", "nocp", "mimo2_16qam", "mimo4_16qam"])
+def test_recent_receivers_shapes_and_gradients(kind, name):
+    from ofdm.experiments import LINKS
+    link = LINKS[name]
+    net, s = build(kind, link), simulate(link, 4, 20.0)
+    assert net(s).shape == s["bits"].shape
+    loss = net.loss(s)
+    loss.backward()
+    assert loss.isfinite() and all(p.grad is not None and p.grad.isfinite().all() for p in net.parameters())
+
+
+def test_eqdeeprx_size_matches_paper():
+    """Table III lists 116k parameters; the output layer here is smaller (fewer bits per symbol)."""
+    assert abs(sum(p.numel() for p in build("eqdeeprx", Link()).parameters()) - 116e3) < 3e3

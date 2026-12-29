@@ -14,3 +14,5 @@ LINKS = {**SISO, **MIMO}
 RUNS = {f"{k}_{m}": (k, m, 0) for k in SISO for m in ("dnn", "cnn")}
 RUNS |= {"p64_dnn_s1": ("p64", "dnn", 1), "p64_dnn_s2": ("p64", "dnn", 2), "mimo2_qpsk_dnn": ("mimo2_qpsk", "dnn", 0)}
 RUNS |= {f"{k}_cnn": (k, "cnn", 0) for k in MIMO}
+# recent receivers from the literature, see sota.py
+RUNS |= {f"{k}_{m}": (k, m, 0) for m in ("eqdeeprx", "transformer") for k in LINKS}

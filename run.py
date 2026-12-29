@@ -22,7 +22,7 @@ def train(a):
         os.environ.update(env)
         from ofdm.train import train as fit
         for n in todo:
-            fit(n, minutes=a.minutes)
+            fit(n, minutes=a.minutes, steps=a.steps)
         return
     # one process per run, at most --jobs at a time. Each process needs 1 GB of memory or more
     # (several GB with a CUDA build of PyTorch), so keep --jobs small.
@@ -30,7 +30,7 @@ def train(a):
     while todo or active:
         while todo and len(active) < a.jobs:
             n = todo.pop(0)
-            extra = ["--minutes", str(a.minutes)] if a.minutes else []
+            extra = [x for k in ("minutes", "steps") if getattr(a, k) for x in (f"--{k}", str(getattr(a, k)))]
             active[n] = subprocess.Popen([sys.executable, __file__, "train", n, *extra], env=env, stdin=subprocess.DEVNULL)
         time.sleep(1)
         for n in [n for n, p in active.items() if p.poll() is not None]:
@@ -46,8 +46,9 @@ if __name__ == "__main__":
     sub.add_parser("list", help="show every configured run")
     t = sub.add_parser("train", help="train receivers (default: all)")
     t.add_argument("runs", nargs="*")
-    t.add_argument("--model", choices=["dnn", "cnn"])
+    t.add_argument("--model", choices=["dnn", "cnn", "eqdeeprx", "transformer"])
     t.add_argument("--minutes", type=float, help="training time per run")
+    t.add_argument("--steps", type=int, help="train this many steps instead of a set time")
     t.add_argument("--jobs", type=int, default=1, help="runs in parallel")
     t.add_argument("--device", choices=["cpu", "cuda"])
     t.add_argument("--threads", type=int, help="CPU threads per run")

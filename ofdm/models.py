@@ -115,4 +115,5 @@ class CNN(nn.Module):
 
 
 def build(kind, link, **kw):
-    return {"dnn": DNN, "cnn": CNN}[kind](link, **kw)
+    from .sota import EqDeepRx, Transformer
+    return {"dnn": DNN, "cnn": CNN, "eqdeeprx": EqDeepRx, "transformer": Transformer}[kind](link, **kw)

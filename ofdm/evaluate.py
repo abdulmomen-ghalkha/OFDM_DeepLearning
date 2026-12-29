@@ -12,7 +12,7 @@ import math
 import torch
 from .experiments import LINKS, MIMO, RUNS, SISO
 from .models import DNN
-from .train import ROOT, load
+from .train import CKPT, ROOT, load
 from .classical import estimate, ml_detect, mmse_detect
 from .phy import modulate, simulate
 
@@ -73,9 +73,12 @@ def evaluate(name, frames):
     link = LINKS[name]
     nets, info = {}, {}
     for run, (l, kind, seed) in RUNS.items():
-        if l == name:
-            key = kind if seed == 0 else f"{kind}-seed{seed}"
-            nets[key], ck = load(run)
+        # "_20k": the CNN trained for as many steps as the receivers in sota.py, for a fair comparison
+        for tag in ("", "_20k"):
+            if l != name or not (CKPT / f"{run}{tag}.pt").exists():
+                continue
+            key = kind + (f"-seed{seed}" if seed else "") + tag.replace("_", "-")
+            nets[key], ck = load(run, tag)
             info[key] = dict(steps=ck["steps"], minutes=ck["cfg"]["minutes"], batch=ck["cfg"]["batch"],
                              parameters=sum(p.numel() for p in nets[key].parameters()))
     dnns = [k for k in nets if k.startswith("dnn")]
@@ -96,12 +99,43 @@ def evaluate(name, frames):
             out = {k: net(sim) for k, net in nets.items()}
             for k, z in out.items():
                 put(k, z, soft=not k.startswith("dnn"))
-            if len(dnns) == 3:                                     # the report's proposal, section 4.5
+            if len(dnns) == 3:                                     # voting on one received signal
                 put("dnn-majority", torch.stack([torch.sign(out[k]) for k in dnns]).sum(0), False)
         for k, s in score.items():
             curves.setdefault(k, []).append(s.result(link))
         print(name, snr, {k: f"{v[-1]['ber']:.2e}" for k, v in curves.items()}, flush=True)
     return dict(link=link.to_dict(), nominal_se=link.nominal_se, frames=frames, distortion_power=extra, snr_db=SNRS, networks=info, curves=curves)
+
+
+@torch.no_grad()
+def unseen_pilots(frames, snr=20.0, group=250):
+    """BER with the pilot sequence used in training and with random ones, a new one every `group` frames."""
+    out = {}
+    for name, link in LINKS.items():
+        nets = {k + t.replace("_", "-"): load(r, t)[0] for r, (l, k, seed) in RUNS.items() if l == name and seed == 0
+                for t in ("", "_20k") if (CKPT / f"{r}{t}.pt").exists()}
+        if "transformer" not in nets:
+            continue
+        trained, extra = link.pilot_symbols, distortion_power(link)
+        out[name] = {}
+        try:
+            for mode in ("trained", "unseen"):
+                torch.manual_seed(5)
+                score = {}
+                for _ in range(frames // group):
+                    if mode == "unseen":
+                        link.__dict__["pilot_symbols"] = modulate(torch.randint(0, 2, (link.K, 2)), 2)
+                    sim = simulate(link, group, snr)
+                    n0 = sim["n0"] + extra
+                    z = {k: net(sim) for k, net in nets.items()}
+                    z["lmmse"] = mmse_detect(link, sim["Y"], estimate(link, {**sim, "n0": n0}, "lmmse"), n0)[0]
+                    for k, v in z.items():
+                        score.setdefault(k, Score()).add(link, v, sim["bits"], soft=False)
+                out[name][mode] = {k: v.result(link) for k, v in score.items()}
+                print("pilots", name, mode, {k: f"{v['ber']:.2e}" for k, v in out[name][mode].items()}, flush=True)
+        finally:
+            link.__dict__["pilot_symbols"] = trained
+    return dict(snr_db=snr, frames=frames, links=out)
 
 
 def evaluate_diversity(frames):
@@ -136,13 +170,14 @@ def channel_example():
 
 def main(parts=(), quick=False):
     OUT.mkdir(exist_ok=True)
-    unknown = set(parts) - {*LINKS, "diversity"}
+    unknown = set(parts) - {*LINKS, "diversity", "unseen_pilots"}
     if unknown:
-        raise SystemExit(f"unknown link(s) {sorted(unknown)}; choose from {[*LINKS, "diversity"]}")
+        raise SystemExit(f"unknown link(s) {sorted(unknown)}; choose from {[*LINKS, "diversity", "unseen_pilots"]}")
     (OUT / "channel_example.json").write_text(json.dumps(channel_example()))
-    for name in parts or [*LINKS, "diversity"]:
+    for name in parts or [*LINKS, "diversity", "unseen_pilots"]:
         frames = (10000 if name in MIMO else 40000) // (10 if quick else 1)
-        res = evaluate_diversity(frames) if name == "diversity" else evaluate(name, frames)
+        res = (evaluate_diversity(frames) if name == "diversity" else
+               unseen_pilots(frames // 4) if name == "unseen_pilots" else evaluate(name, frames))
         (OUT / f"{name}.json").write_text(json.dumps(res, indent=1))
     with open(OUT / "summary.csv", "w", newline="") as f:
         w = csv.writer(f)
